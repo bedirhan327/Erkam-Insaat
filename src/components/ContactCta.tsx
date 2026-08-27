@@ -48,10 +48,10 @@ export function ContactCta() {
 
       <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-3xl flex-col items-center justify-center px-5 py-24 text-center md:py-32">
         <motion.div
-          initial={reduced ? false : { opacity: 0, y: 18 }}
+          initial={reduced ? false : { opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true, amount: 0.3, margin: "0px 0px -8% 0px" }}
+          transition={{ duration: reduced ? 0.2 : 1.05, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col items-center"
         >
           <div className="flex items-center gap-3">
@@ -81,10 +81,14 @@ export function ContactCta() {
 
           <motion.div
             className="relative mt-12"
-            initial={reduced ? false : { opacity: 0, y: 16 }}
+            initial={reduced ? false : { opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.65, delay: 0.15 }}
+            transition={{
+              duration: reduced ? 0.2 : 0.95,
+              delay: reduced ? 0 : 0.2,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
             {/* Glow aura */}
             <div className="pointer-events-none absolute -inset-6 rounded-full bg-gold/25 blur-2xl" />

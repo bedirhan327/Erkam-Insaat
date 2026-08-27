@@ -57,7 +57,7 @@ export function Footer() {
                 {company.email}
               </a>
             </li>
-            <li className="text-muted">Sahibi: {company.owner}</li>
+            <li className="text-muted">{company.owner}</li>
           </ul>
         </div>
       </div>

@@ -25,7 +25,7 @@ const channels = [
     label: "Yetkili",
     value: company.owner,
     href: company.phoneHref,
-    hint: "Kurucu / Sahip",
+    hint: "Doğrudan iletişim",
   },
 ];
 

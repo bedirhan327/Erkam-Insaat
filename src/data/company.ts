@@ -16,7 +16,7 @@ export const company = {
     "Erkam olarak mühendislik disiplini, mimari hassasiyet ve saha tecrübesini bir araya getirerek; proje, ruhsat ve taahhüt süreçlerinde güvenilir çözümler sunuyoruz.",
   aboutLong: `Erkam Mühendislik Mimarlık İnşaat Limited Şirketi; mimari uygulama, statik ve MEP projelerinden ruhsat süreçlerine, kentsel dönüşüm danışmanlığından anahtar teslim yapım ve teknik proje yönetimine kadar uçtan uca hizmet verir.
 
-Sahibi Özkan Özyurt liderliğinde; doğru mühendislik, şeffaf süreç yönetimi ve zamanında teslim anlayışıyla konut ve yapı projelerinde kalıcı değer üretmeyi hedefliyoruz.`,
+Özkan Özyurt liderliğinde; doğru mühendislik, şeffaf süreç yönetimi ve zamanında teslim anlayışıyla konut ve yapı projelerinde kalıcı değer üretmeyi hedefliyoruz.`,
   aboutImages: {
     // Premium / iddialı mimari görseller
     hero: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&h=1080&fit=crop&q=80",

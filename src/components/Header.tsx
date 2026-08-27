@@ -69,12 +69,12 @@ export function Header() {
 
   const servicesActive = pathname.startsWith("/hizmetler");
 
+  const headerHidden = hidden && !open;
+
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          hidden && !open ? "-translate-y-full" : "translate-y-0"
-        } ${
+      <motion.header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${
           scrolled && !open
             ? "border-b border-white/10 bg-black/90 backdrop-blur-md"
             : open
@@ -82,15 +82,31 @@ export function Header() {
               : "bg-gradient-to-b from-black/70 to-transparent"
         }`}
         style={{ paddingTop: "env(safe-area-inset-top)" }}
+        initial={false}
+        animate={{
+          y: headerHidden ? "-100%" : "0%",
+          opacity: headerHidden ? 0 : 1,
+        }}
+        transition={{
+          y: {
+            duration: headerHidden ? 0.45 : 0.95,
+            ease: headerHidden ? [0.4, 0, 1, 1] : [0.22, 1, 0.36, 1],
+          },
+          opacity: {
+            duration: headerHidden ? 0.3 : 0.85,
+            ease: "easeOut",
+          },
+        }}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-8">
           <Link href="/" className={`group flex items-center gap-3 ${open ? "invisible" : ""}`}>
             <Image
               src={company.logo}
               alt={company.name}
-              width={44}
-              height={44}
-              className="h-10 w-10 rounded-full object-cover ring-1 ring-gold/40 md:h-11 md:w-11"
+              width={48}
+              height={48}
+              priority
+              className="h-11 w-11 rounded-full object-cover md:h-12 md:w-12"
             />
             <div className="leading-none">
               <span className="block font-display text-lg tracking-[0.22em] text-gold-soft transition group-hover:text-gold md:text-xl">
@@ -195,7 +211,7 @@ export function Header() {
             <span className="block h-[2.5px] w-3 rounded-full bg-white" />
           </button>
         </div>
-      </header>
+      </motion.header>
 
       <AnimatePresence>
         {open && (

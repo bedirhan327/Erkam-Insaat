@@ -77,8 +77,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="absolute -left-3 top-8 hidden border border-gold/40 bg-black/70 px-5 py-4 backdrop-blur-md lg:block">
-              <p className="text-[10px] uppercase tracking-[0.22em] text-gold">Sahibi</p>
-              <p className="font-display mt-1 text-xl text-gold-soft">{company.owner}</p>
+              <p className="font-display text-xl text-gold-soft">{company.owner}</p>
             </div>
           </div>
 
@@ -176,8 +175,7 @@ export default function AboutPage() {
             <div className="absolute inset-0 bg-black/45" />
           </div>
           <div className="flex flex-col justify-center bg-[#0c0c0c] p-8 md:p-12">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-gold">Kurucu / Sahip</p>
-            <p className="font-display mt-4 text-4xl text-gold-soft md:text-5xl">{company.owner}</p>
+            <p className="font-display text-4xl text-gold-soft md:text-5xl">{company.owner}</p>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-muted">
               Proje, ruhsat ve taahhüt süreçlerinde güvenilir bir iş ortağı arıyorsanız bizimle
               iletişime geçin.

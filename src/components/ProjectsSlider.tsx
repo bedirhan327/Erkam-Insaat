@@ -56,27 +56,35 @@ export function ProjectsSlider() {
         }
       }}
     >
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={project.slug}
-          className="absolute inset-0"
-          initial={{ opacity: 0, x: 28 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -28 }}
-          transition={{ duration: reduced ? 0.2 : 0.65 }}
-        >
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            className="object-cover"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/25 md:hidden" />
-          <div className="absolute inset-0 hidden bg-gradient-to-r from-black/85 via-black/50 to-black/20 md:block" />
-          <div className="absolute inset-0 hidden bg-gradient-to-t from-black/70 via-transparent to-black/30 md:block" />
-        </motion.div>
-      </AnimatePresence>
+      <motion.div
+        className="absolute inset-0"
+        initial={reduced ? false : { scale: 1.06, opacity: 0.65 }}
+        whileInView={{ scale: 1, opacity: 1 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: reduced ? 0.2 : 1.25, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={project.slug}
+            className="absolute inset-0"
+            initial={{ opacity: 0, x: 28 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -28 }}
+            transition={{ duration: reduced ? 0.2 : 0.65 }}
+          >
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              className="object-cover"
+              sizes="100vw"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/25 md:hidden" />
+            <div className="absolute inset-0 hidden bg-gradient-to-r from-black/85 via-black/50 to-black/20 md:block" />
+            <div className="absolute inset-0 hidden bg-gradient-to-t from-black/70 via-transparent to-black/30 md:block" />
+          </motion.div>
+        </AnimatePresence>
+      </motion.div>
 
       <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-8 pt-24 sm:pb-10 md:px-8 md:pb-28">
         <div className="mb-5 flex gap-1.5 md:mb-8 md:hidden">
@@ -101,10 +109,10 @@ export function ProjectsSlider() {
         <AnimatePresence mode="wait">
           <motion.div
             key={project.slug + "-text"}
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: reduced ? 0.15 : 0.35 }}
+            transition={{ duration: reduced ? 0.15 : 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-2xl"
           >
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/90 md:tracking-[0.32em] md:text-gold-soft">
