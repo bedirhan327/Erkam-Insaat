@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { HeroServicesSlider } from "@/components/HeroServicesSlider";
 import { ProjectsSlider } from "@/components/ProjectsSlider";
+import { ContactCta } from "@/components/ContactCta";
 import { company } from "@/data/company";
 
 export default function HomePage() {
@@ -10,7 +11,6 @@ export default function HomePage() {
       <HeroServicesSlider />
       <ProjectsSlider />
 
-      {/* Hakkımızda — görsel split */}
       <section className="relative overflow-hidden">
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-[420px] lg:min-h-[640px]">
@@ -74,43 +74,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-white/10">
-        <div className="absolute inset-0">
-          <Image
-            src={company.aboutImages.contact}
-            alt=""
-            fill
-            className="object-cover opacity-30"
-            sizes="100vw"
-          />
-          <div className="absolute inset-0 bg-[#060606]/85" />
-        </div>
-        <div className="relative mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 py-24 md:flex-row md:items-center md:px-8">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-gold">İletişim</p>
-            <h2 className="font-display mt-3 text-4xl text-foreground md:text-5xl">
-              Projenizi birlikte planlayalım
-            </h2>
-            <p className="mt-4 max-w-xl text-muted">
-              Ruhsat, mühendislik veya anahtar teslim yapım için bize ulaşın.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a
-              href={company.phoneHref}
-              className="inline-flex items-center justify-center border border-gold bg-gold px-6 py-3 text-sm uppercase tracking-[0.18em] text-black transition hover:bg-gold-soft"
-            >
-              {company.phone}
-            </a>
-            <Link
-              href="/iletisim"
-              className="inline-flex items-center justify-center border border-white/20 px-6 py-3 text-sm uppercase tracking-[0.18em] text-foreground transition hover:border-gold hover:text-gold"
-            >
-              Formu Doldurun
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ContactCta />
     </>
   );
 }
