@@ -11,11 +11,13 @@ const SLIDE_MS = 7000;
 export function ProjectsSlider() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
   const reduced = useReducedMotion();
   const touchX = useRef(0);
 
   const go = useCallback((next: number) => {
     setIndex((next + projects.length) % projects.length);
+    setProgress(0);
   }, []);
 
   const goNext = useCallback(() => go(index + 1), [go, index]);
@@ -23,15 +25,24 @@ export function ProjectsSlider() {
 
   useEffect(() => {
     if (paused || reduced) return;
+    const tick = window.setInterval(() => {
+      setProgress((p) => {
+        if (p >= 100) return 100;
+        return p + 100 / (SLIDE_MS / 50);
+      });
+    }, 50);
     const slide = window.setInterval(goNext, SLIDE_MS);
-    return () => window.clearInterval(slide);
+    return () => {
+      window.clearInterval(tick);
+      window.clearInterval(slide);
+    };
   }, [goNext, paused, reduced, index]);
 
   const project = projects[index];
 
   return (
     <section
-      className="relative h-[100svh] min-h-[640px] overflow-hidden"
+      className="relative h-[100svh] min-h-[560px] overflow-hidden md:min-h-[640px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => {
@@ -49,10 +60,10 @@ export function ProjectsSlider() {
         <motion.div
           key={project.slug}
           className="absolute inset-0"
-          initial={{ opacity: 0, x: 40 }}
+          initial={{ opacity: 0, x: 28 }}
           animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -40 }}
-          transition={{ duration: reduced ? 0.2 : 0.7 }}
+          exit={{ opacity: 0, x: -28 }}
+          transition={{ duration: reduced ? 0.2 : 0.65 }}
         >
           <Image
             src={project.image}
@@ -61,43 +72,62 @@ export function ProjectsSlider() {
             className="object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-black/20" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/25 md:hidden" />
+          <div className="absolute inset-0 hidden bg-gradient-to-r from-black/85 via-black/50 to-black/20 md:block" />
+          <div className="absolute inset-0 hidden bg-gradient-to-t from-black/70 via-transparent to-black/30 md:block" />
         </motion.div>
       </AnimatePresence>
 
-      <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-24 pt-28 md:px-8 md:pb-28">
-        <p className="text-[11px] uppercase tracking-[0.32em] text-gold-soft">Projelerimiz</p>
+      <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-8 pt-24 sm:pb-10 md:px-8 md:pb-28">
+        <div className="mb-5 flex gap-1.5 md:mb-8 md:hidden">
+          {projects.map((p, i) => (
+            <button
+              key={p.slug}
+              type="button"
+              aria-label={p.title}
+              onClick={() => go(i)}
+              className="relative h-[2px] flex-1 overflow-hidden bg-white/30"
+            >
+              <span
+                className="absolute inset-y-0 left-0 bg-white transition-all"
+                style={{
+                  width: i === index ? `${progress}%` : i < index ? "100%" : "0%",
+                }}
+              />
+            </button>
+          ))}
+        </div>
+
         <AnimatePresence mode="wait">
           <motion.div
             key={project.slug + "-text"}
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: reduced ? 0.15 : 0.4 }}
-            className="mt-4 max-w-2xl"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: reduced ? 0.15 : 0.35 }}
+            className="max-w-2xl"
           >
-            <p className="text-xs uppercase tracking-[0.2em] text-steel">
-              {project.location} · {project.status}
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/90 md:tracking-[0.32em] md:text-gold-soft">
+              Projelerimiz
             </p>
-            <h2 className="font-display mt-3 text-4xl text-white sm:text-5xl md:text-6xl">
+            <h2 className="font-display mt-2 text-[2rem] leading-[1.1] text-white sm:text-4xl md:mt-3 md:text-6xl">
               {project.title}
             </h2>
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/80 md:text-base">
+            <p className="mt-5 hidden max-w-xl text-sm leading-relaxed text-white/80 md:block md:text-base">
               {project.summary}
             </p>
             <Link
               href={`/projeler/${project.slug}`}
-              className="mt-8 inline-flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-gold transition hover:text-gold-soft"
+              className="mt-4 inline-flex items-center gap-2 text-sm text-white transition hover:text-gold md:mt-8 md:uppercase md:tracking-[0.2em] md:text-gold"
             >
               Detaylı İncele
-              <span aria-hidden>→</span>
+              <span aria-hidden>›</span>
             </Link>
           </motion.div>
         </AnimatePresence>
 
-        <div className="mt-10 flex items-center justify-between">
-          <div className="flex gap-2">
+        <div className="mt-6 flex items-center justify-between md:mt-10">
+          <div className="hidden gap-2 md:flex">
             {projects.map((p, i) => (
               <button
                 key={p.slug}
@@ -110,12 +140,12 @@ export function ProjectsSlider() {
               />
             ))}
           </div>
-          <div className="flex gap-3">
+          <div className="flex gap-3 md:ml-auto">
             <button
               type="button"
               onClick={goPrev}
               aria-label="Önceki proje"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/25 text-white backdrop-blur-sm transition hover:border-gold hover:text-gold"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-black/20 text-white backdrop-blur-sm transition hover:border-gold hover:text-gold md:h-11 md:w-11"
             >
               ←
             </button>
@@ -123,7 +153,7 @@ export function ProjectsSlider() {
               type="button"
               onClick={goNext}
               aria-label="Sonraki proje"
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/25 text-white backdrop-blur-sm transition hover:border-gold hover:text-gold"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 bg-black/20 text-white backdrop-blur-sm transition hover:border-gold hover:text-gold md:h-11 md:w-11"
             >
               →
             </button>
