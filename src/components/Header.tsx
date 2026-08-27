@@ -1,0 +1,254 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { company } from "@/data/company";
+import { services } from "@/data/services";
+
+const mainLinks = [
+  { href: "/", label: "Anasayfa" },
+  { href: "/hakkimizda", label: "Hakkımızda" },
+  { href: "/hizmetler", label: "Hizmetlerimiz", hasDropdown: true },
+  { href: "/projeler", label: "Projeler" },
+  { href: "/sss", label: "SSS" },
+  { href: "/iletisim", label: "Bize Ulaşın" },
+] as const;
+
+export function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const servicesActive = pathname.startsWith("/hizmetler");
+
+  return (
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+          scrolled && !open
+            ? "border-b border-white/10 bg-black/80 backdrop-blur-md"
+            : open
+              ? "bg-transparent"
+              : "bg-gradient-to-b from-black/55 to-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
+          <Link href="/" className={`group flex items-center gap-3 ${open ? "invisible" : ""}`}>
+            <Image
+              src={company.logo}
+              alt={company.name}
+              width={44}
+              height={44}
+              className="h-11 w-11 rounded-full object-cover ring-1 ring-gold/40"
+            />
+            <div className="leading-none">
+              <span className="block font-display text-xl tracking-[0.22em] text-gold-soft transition group-hover:text-gold">
+                ERKAM
+              </span>
+              <span className="mt-1 hidden text-[10px] uppercase tracking-[0.18em] text-steel sm:block">
+                İnşaat
+              </span>
+            </div>
+          </Link>
+
+          <nav className="hidden items-center gap-8 lg:flex">
+            {mainLinks.map((link) => {
+              if ("hasDropdown" in link && link.hasDropdown) {
+                return (
+                  <div key={link.href} className="group/nav relative">
+                    <Link
+                      href={link.href}
+                      className={`inline-flex items-center gap-1.5 py-7 text-[12px] uppercase tracking-[0.18em] transition group-hover/nav:text-gold ${
+                        servicesActive ? "text-gold" : "text-foreground/85"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+
+                    <div className="invisible absolute left-1/2 top-full z-50 w-[300px] -translate-x-1/2 pt-1 opacity-0 transition duration-200 group-hover/nav:visible group-hover/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:opacity-100">
+                      <div className="relative overflow-hidden rounded-xl border border-white/15 bg-[#1a1a1a]/82 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-2xl">
+                        <div className="absolute inset-y-3 left-0 w-px bg-gradient-to-b from-white/45 via-white/15 to-transparent" />
+                        <ul>
+                          {services.map((service, i) => (
+                            <li key={service.id} className="group/item relative">
+                              {i > 0 && <div className="mx-4 h-px bg-white/10" />}
+                              <Link
+                                href={`/hizmetler#${service.id}`}
+                                className="flex items-center justify-between gap-8 px-5 py-3.5 text-[14px] text-white/90 transition hover:bg-white/[0.06] hover:text-gold"
+                              >
+                                <span>{service.shortTitle}</span>
+                                {service.items.length > 0 && (
+                                  <span
+                                    className="text-white/45 transition group-hover/item:text-gold"
+                                    aria-hidden
+                                  >
+                                    ›
+                                  </span>
+                                )}
+                              </Link>
+
+                              {service.items.length > 0 && (
+                                <div className="invisible absolute right-[calc(100%-4px)] top-0 z-50 pr-2 opacity-0 transition duration-150 group-hover/item:visible group-hover/item:opacity-100">
+                                  <div className="min-w-[260px] overflow-hidden rounded-xl border border-white/15 bg-[#1a1a1a]/88 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-2xl">
+                                    <ul>
+                                      {service.items.map((item, j) => (
+                                        <li key={item.title}>
+                                          {j > 0 && <div className="mx-4 h-px bg-white/10" />}
+                                          <Link
+                                            href={`/hizmetler#${service.id}`}
+                                            className="block px-5 py-3.5 text-[13px] text-white/85 transition hover:bg-white/[0.06] hover:text-gold"
+                                          >
+                                            {item.title}
+                                          </Link>
+                                        </li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                </div>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`text-[12px] uppercase tracking-[0.18em] transition ${
+                    active ? "text-gold" : "text-foreground/85 hover:text-gold"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Short–long–short menu icon */}
+          <button
+            type="button"
+            className={`relative z-[70] flex h-11 w-11 flex-col items-center justify-center gap-[5px] lg:hidden ${
+              open ? "invisible" : ""
+            }`}
+            aria-label="Menüyü aç"
+            aria-expanded={open}
+            onClick={() => setOpen(true)}
+          >
+            <span className="block h-[2.5px] w-3 rounded-full bg-white" />
+            <span className="block h-[2.5px] w-6 rounded-full bg-white" />
+            <span className="block h-[2.5px] w-3 rounded-full bg-white" />
+          </button>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="fixed inset-0 z-[60] flex flex-col bg-[#111111] lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28 }}
+          >
+            <div className="flex h-20 items-center justify-between px-5">
+              <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+                <Image
+                  src={company.logo}
+                  alt={company.name}
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 rounded-full object-cover"
+                />
+                <span className="font-display text-xl tracking-[0.22em] text-gold-soft">
+                  ERKAM
+                </span>
+              </Link>
+
+              <button
+                type="button"
+                aria-label="Menüyü kapat"
+                className="flex h-11 w-11 items-center justify-center text-white"
+                onClick={() => setOpen(false)}
+              >
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden>
+                  <path
+                    d="M6 6l12 12M18 6L6 18"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <nav className="flex flex-1 flex-col items-center justify-center gap-7 px-6">
+              {mainLinks.map((link, i) => {
+                const active =
+                  link.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(link.href);
+                return (
+                  <motion.div
+                    key={link.href}
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.06 + i * 0.05, duration: 0.3 }}
+                  >
+                    <Link
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className={`text-[22px] font-medium uppercase tracking-[0.14em] transition ${
+                        active ? "text-gold" : "text-white hover:text-gold"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  </motion.div>
+                );
+              })}
+            </nav>
+
+            <div className="px-6 pb-10">
+              <div className="mx-auto mb-6 h-px max-w-xs bg-white/15" />
+              <div className="flex flex-col items-center gap-2 text-center text-sm text-white/55">
+                <a href={company.phoneHref} className="hover:text-gold">
+                  {company.phone}
+                </a>
+                <a href={company.emailHref} className="hover:text-gold">
+                  {company.email}
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
