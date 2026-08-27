@@ -54,41 +54,46 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       </section>
 
       <section className="px-5 py-16 md:px-8">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-gold">Proje Özeti</p>
-            <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">
-              {project.description}
-            </p>
-            <p className="mt-6 text-sm text-steel">
-              Gerçek fotoğraf ve video materyalleri yakında eklenecektir.
-            </p>
-          </div>
-          <aside className="border border-line bg-surface p-7">
-            <p className="text-xs uppercase tracking-[0.2em] text-gold">Bilgi</p>
-            <dl className="mt-5 space-y-4 text-sm">
-              <div>
-                <dt className="text-steel">Konum</dt>
-                <dd className="mt-1 text-foreground">{project.location}</dd>
-              </div>
-              <div>
-                <dt className="text-steel">Durum</dt>
-                <dd className="mt-1 text-foreground">{project.status}</dd>
-              </div>
-            </dl>
-            <Link
-              href="/iletisim"
-              className="mt-8 inline-flex border border-gold px-5 py-3 text-xs uppercase tracking-[0.18em] text-gold transition hover:bg-gold hover:text-black"
-            >
-              Benzer Proje İçin Yazın
-            </Link>
-          </aside>
+        <div className="mx-auto max-w-7xl">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-gold">Proje Özeti</p>
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted md:text-lg">
+            {project.description}
+          </p>
         </div>
+
+        {project.video && (
+          <div className="mx-auto mt-14 max-w-7xl">
+            <p className="mb-4 text-[11px] uppercase tracking-[0.28em] text-gold">
+              Drone Videosu
+            </p>
+            <div className="overflow-hidden border border-white/10 bg-black">
+              <video
+                className="mx-auto max-h-[min(80vh,900px)] w-full object-contain"
+                src={project.video}
+                controls
+                playsInline
+                preload="metadata"
+                poster={project.image}
+              >
+                Tarayıcınız video etiketini desteklemiyor.
+              </video>
+            </div>
+          </div>
+        )}
 
         <div className="mx-auto mt-14 grid max-w-7xl gap-4 md:grid-cols-2">
           {project.gallery.map((src) => (
-            <div key={src} className="relative aspect-[16/10] overflow-hidden border border-white/10">
-              <Image src={src} alt={`${project.title} görsel`} fill className="object-cover" sizes="50vw" />
+            <div
+              key={src}
+              className="relative aspect-[16/10] overflow-hidden border border-white/10"
+            >
+              <Image
+                src={src}
+                alt={`${project.title} görsel`}
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
             </div>
           ))}
         </div>

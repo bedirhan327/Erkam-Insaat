@@ -60,7 +60,7 @@ export function ContactCta() {
               alt={company.name}
               width={52}
               height={52}
-              className="h-12 w-12 rounded-full object-cover ring-1 ring-gold/35"
+              className="h-12 w-12 rounded-full object-contain ring-1 ring-gold/35"
             />
             <div className="text-left leading-none">
               <p className="font-display text-2xl tracking-[0.28em] text-white">ERKAM</p>

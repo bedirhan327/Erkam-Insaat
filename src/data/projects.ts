@@ -7,24 +7,27 @@ export type Project = {
   description: string;
   image: string;
   gallery: string[];
+  video?: string;
 };
 
 export const projects: Project[] = [
   {
     slug: "manolya-apartman",
-    title: "Manolya Apartman",
+    title: "Manolya Apartmanı",
     location: "İstanbul",
     status: "Tamamlandı",
     summary:
-      "Modern yaşam konforunu öne çıkaran, özenli detaylarla tamamlanan konut projesi.",
+      "Modern cephe detayları ve özenli uygulama ile tamamlanan konut sitesi.",
     description:
-      "Manolya Apartman; planlama, uygulama ve saha koordinasyonunun bütüncül yönetildiği bir konut yapısıdır. Estetik ile işlevi dengelerken kaliteli işçilik ve zamanında teslim odaklı ilerlenmiştir.",
-    image:
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1920&h=1080&fit=crop&q=80",
+      "Manolya Apartmanı; planlama, uygulama ve saha koordinasyonunun bütüncül yönetildiği bir konut yapısıdır. Drone çekimleri ve saha fotoğraflarıyla belgelenen projede estetik ile işlev dengelenmiş, kaliteli işçilik ve zamanında teslim önceliklendirilmiştir.",
+    image: "/projeler/manolya/hero.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1200&h=800&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&h=800&fit=crop&q=80",
+      "/projeler/manolya/gallery-01.jpg",
+      "/projeler/manolya/gallery-02.jpg",
+      "/projeler/manolya/gallery-03.jpg",
+      "/projeler/manolya/hero.jpg",
     ],
+    video: "/projeler/manolya/drone.mp4",
   },
   {
     slug: "bahcelievler-apartmani",
@@ -34,13 +37,17 @@ export const projects: Project[] = [
     summary:
       "Şehir dokusuna uyumlu, sağlam mühendislik altyapısıyla hayata geçen apartman projesi.",
     description:
-      "Bahçelievler Apartmanı; ruhsat süreçlerinden uygulama detaylarına kadar Erkam’ın saha ve mühendislik yaklaşımıyla yürütülmüş bir konut yatırımındır. Dayanıklılık, kullanılabilirlik ve teslim kalitesi önceliklendirilmiştir.",
-    image:
-      "https://images.unsplash.com/photo-1460317442991-0ec209397118?w=1920&h=1080&fit=crop&q=80",
+      "Bahçelievler Apartmanı; ruhsat süreçlerinden uygulama detaylarına kadar Erkam’ın saha ve mühendislik yaklaşımıyla yürütülmüş bir konut yatırımındır. Drone çekimleri ve saha fotoğraflarıyla belgelenen projede dayanıklılık, kullanılabilirlik ve teslim kalitesi önceliklendirilmiştir.",
+    image: "/projeler/bahcelievler/hero.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1460317442991-0ec209397118?w=1200&h=800&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&h=800&fit=crop&q=80",
+      "/projeler/bahcelievler/gallery-02.jpg",
+      "/projeler/bahcelievler/gallery-03.jpg",
+      "/projeler/bahcelievler/gallery-04.jpg",
+      "/projeler/bahcelievler/gallery-05.jpg",
+      "/projeler/bahcelievler/gallery-06.jpg",
+      "/projeler/bahcelievler/gallery-07.jpg",
     ],
+    video: "/projeler/bahcelievler/drone.mp4",
   },
   {
     slug: "gungoren-apartmani",
@@ -50,13 +57,17 @@ export const projects: Project[] = [
     summary:
       "Pratik plan şeması ve kaliteli uygulama ile tamamlanan güncel konut yapısı.",
     description:
-      "Güngören Apartmanı; teknik disiplin, saha kontrolü ve teslim sürecinin dikkatle yönetildiği bir projedir. Fotoğraf ve video arşivi yakında eklenecektir.",
-    image:
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&h=1080&fit=crop&q=80",
+      "Güngören Apartmanı; teknik disiplin, saha kontrolü ve teslim sürecinin dikkatle yönetildiği bir projedir. Drone çekimleri ve saha fotoğraflarıyla belgelenen yapıda dayanıklılık, kullanılabilirlik ve teslim kalitesi önceliklendirilmiştir.",
+    image: "/projeler/gungoren/hero.jpg",
     gallery: [
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&h=800&fit=crop&q=80",
-      "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200&h=800&fit=crop&q=80",
+      "/projeler/gungoren/gallery-02.jpg",
+      "/projeler/gungoren/gallery-03.jpg",
+      "/projeler/gungoren/gallery-04.jpg",
+      "/projeler/gungoren/gallery-05.jpg",
+      "/projeler/gungoren/gallery-06.jpg",
+      "/projeler/gungoren/gallery-07.jpg",
     ],
+    video: "/projeler/gungoren/drone.mp4",
   },
 ];
 

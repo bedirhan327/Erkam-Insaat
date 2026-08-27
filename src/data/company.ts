@@ -7,7 +7,7 @@ export const company = {
   phoneHref: "tel:+905326144633",
   email: "murathanozyurt3461@gmail.com",
   emailHref: "mailto:murathanozyurt3461@gmail.com",
-  logo: "/logo-erkam.jpeg",
+  logo: "/logo-erkam.png",
   social: {
     instagram: "#",
     linkedin: "#",

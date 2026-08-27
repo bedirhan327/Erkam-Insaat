@@ -123,7 +123,7 @@ export function LogoSplash() {
               <img
                 src={company.logo}
                 alt={company.name}
-                className="h-[min(52vw,220px)] w-[min(52vw,220px)] rounded-full object-cover"
+                className="h-[min(52vw,220px)] w-[min(52vw,220px)] rounded-full object-contain"
                 decoding="async"
               />
             </div>
@@ -293,7 +293,7 @@ export function LogoSplash() {
                       alt={company.name}
                       decoding="async"
                       fetchPriority="high"
-                      className="relative h-[min(44vw,200px)] w-[min(44vw,200px)] rounded-full object-cover shadow-[0_0_60px_rgba(201,168,76,0.4)] md:h-[min(46vw,220px)] md:w-[min(46vw,220px)]"
+                      className="relative h-[min(44vw,200px)] w-[min(44vw,200px)] rounded-full object-contain shadow-[0_0_60px_rgba(201,168,76,0.4)] md:h-[min(46vw,220px)] md:w-[min(46vw,220px)]"
                     />
 
                     {!lite && (
@@ -336,7 +336,7 @@ export function LogoSplash() {
                         alt=""
                         aria-hidden
                         decoding="async"
-                        className="h-[min(46vw,220px)] w-full rounded-full object-cover"
+                        className="h-[min(46vw,220px)] w-full rounded-full object-contain"
                       />
                     </motion.div>
                   )}

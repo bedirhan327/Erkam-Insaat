@@ -6,7 +6,7 @@ import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Projeler",
-  description: "Manolya Apartman, Bahçelievler Apartmanı ve Güngören Apartmanı.",
+  description: "Manolya Apartmanı, Bahçelievler Apartmanı ve Güngören Apartmanı.",
 };
 
 export default function ProjectsPage() {
@@ -17,7 +17,7 @@ export default function ProjectsPage() {
           <SectionHeading
             eyebrow="Projeler"
             title="Tamamlanan güncel yapılar"
-            description="Fotoğraf ve video arşivi yakında eklenecektir. Şimdilik üç tamamlanmış konut projemizi inceleyebilirsiniz."
+            description="Tamamlanan konut projelerimizi inceleyebilirsiniz. Manolya, Bahçelievler ve Güngören apartmanları için fotoğraf ve drone videosu yayında."
           />
 
           <div className="mt-14 grid gap-8 md:grid-cols-2 xl:grid-cols-3">

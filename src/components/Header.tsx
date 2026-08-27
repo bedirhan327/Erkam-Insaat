@@ -7,21 +7,33 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
+import { projects } from "@/data/projects";
 
 const mainLinks = [
   { href: "/", label: "Anasayfa" },
   { href: "/hakkimizda", label: "Hakkımızda" },
-  { href: "/hizmetler", label: "Hizmetlerimiz", hasDropdown: true },
-  { href: "/projeler", label: "Projeler" },
+  { href: "/hizmetler", label: "Hizmetlerimiz", dropdown: "services" as const },
+  { href: "/projeler", label: "Projeler", dropdown: "projects" as const },
   { href: "/sss", label: "SSS" },
   { href: "/iletisim", label: "Bize Ulaşın" },
 ] as const;
+
+function DropdownShell({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <div
+      className={`rounded-xl border border-white/15 bg-[#1a1a1a]/92 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-2xl ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [mobileExpand, setMobileExpand] = useState<string | null>(null);
   const lastY = useRef(0);
 
   useEffect(() => {
@@ -58,6 +70,7 @@ export function Header() {
   useEffect(() => {
     setOpen(false);
     setHidden(false);
+    setMobileExpand(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -68,7 +81,7 @@ export function Header() {
   }, [open]);
 
   const servicesActive = pathname.startsWith("/hizmetler");
-
+  const projectsActive = pathname.startsWith("/projeler");
   const headerHidden = hidden && !open;
 
   return (
@@ -99,14 +112,16 @@ export function Header() {
         }}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-8">
-          <Link href="/" className={`group flex items-center gap-3 ${open ? "invisible" : ""}`}>
+          <Link href="/" className={`group flex items-center gap-2.5 ${open ? "invisible" : ""}`}>
             <Image
               src={company.logo}
               alt={company.name}
-              width={48}
-              height={48}
+              width={112}
+              height={112}
               priority
-              className="h-11 w-11 rounded-full object-cover md:h-12 md:w-12"
+              quality={100}
+              unoptimized
+              className="h-12 w-12 rounded-full object-contain md:h-14 md:w-14"
             />
             <div className="leading-none">
               <span className="block font-display text-lg tracking-[0.22em] text-gold-soft transition group-hover:text-gold md:text-xl">
@@ -120,7 +135,7 @@ export function Header() {
 
           <nav className="hidden items-center gap-8 lg:flex">
             {mainLinks.map((link) => {
-              if ("hasDropdown" in link && link.hasDropdown) {
+              if ("dropdown" in link && link.dropdown === "services") {
                 return (
                   <div key={link.href} className="group/nav relative">
                     <Link
@@ -133,30 +148,26 @@ export function Header() {
                     </Link>
 
                     <div className="invisible absolute left-1/2 top-full z-50 w-[300px] -translate-x-1/2 pt-1 opacity-0 transition duration-200 group-hover/nav:visible group-hover/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:opacity-100">
-                      <div className="relative overflow-hidden rounded-xl border border-white/15 bg-[#1a1a1a]/82 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-2xl">
-                        <div className="absolute inset-y-3 left-0 w-px bg-gradient-to-b from-white/45 via-white/15 to-transparent" />
+                      <DropdownShell>
                         <ul>
                           {services.map((service, i) => (
                             <li key={service.id} className="group/item relative">
                               {i > 0 && <div className="mx-4 h-px bg-white/10" />}
                               <Link
                                 href={`/hizmetler#${service.id}`}
-                                className="flex items-center justify-between gap-8 px-5 py-3.5 text-[14px] text-white/90 transition hover:bg-white/[0.06] hover:text-gold"
+                                className="flex items-center justify-between gap-6 px-5 py-3.5 text-[14px] text-white/90 transition hover:bg-white/[0.06] hover:text-gold"
                               >
                                 <span>{service.shortTitle}</span>
                                 {service.items.length > 0 && (
-                                  <span
-                                    className="text-white/45 transition group-hover/item:text-gold"
-                                    aria-hidden
-                                  >
+                                  <span className="text-white/45 transition group-hover/item:text-gold" aria-hidden>
                                     ›
                                   </span>
                                 )}
                               </Link>
 
                               {service.items.length > 0 && (
-                                <div className="invisible absolute right-[calc(100%-4px)] top-0 z-50 pr-2 opacity-0 transition duration-150 group-hover/item:visible group-hover/item:opacity-100">
-                                  <div className="min-w-[260px] overflow-hidden rounded-xl border border-white/15 bg-[#1a1a1a]/88 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-2xl">
+                                <div className="invisible absolute left-[calc(100%-2px)] top-0 z-[60] pl-2 opacity-0 transition duration-150 group-hover/item:visible group-hover/item:opacity-100 group-focus-within/item:visible group-focus-within/item:opacity-100">
+                                  <DropdownShell className="min-w-[280px]">
                                     <ul>
                                       {service.items.map((item, j) => (
                                         <li key={item.slug}>
@@ -170,13 +181,46 @@ export function Header() {
                                         </li>
                                       ))}
                                     </ul>
-                                  </div>
+                                  </DropdownShell>
                                 </div>
                               )}
                             </li>
                           ))}
                         </ul>
-                      </div>
+                      </DropdownShell>
+                    </div>
+                  </div>
+                );
+              }
+
+              if ("dropdown" in link && link.dropdown === "projects") {
+                return (
+                  <div key={link.href} className="group/nav relative">
+                    <Link
+                      href={link.href}
+                      className={`inline-flex items-center gap-1.5 py-7 text-[12px] uppercase tracking-[0.18em] transition group-hover/nav:text-gold ${
+                        projectsActive ? "text-gold" : "text-foreground/85"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+
+                    <div className="invisible absolute left-1/2 top-full z-50 w-[280px] -translate-x-1/2 pt-1 opacity-0 transition duration-200 group-hover/nav:visible group-hover/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:opacity-100">
+                      <DropdownShell>
+                        <ul>
+                          {projects.map((project, i) => (
+                            <li key={project.slug}>
+                              {i > 0 && <div className="mx-4 h-px bg-white/10" />}
+                              <Link
+                                href={`/projeler/${project.slug}`}
+                                className="block px-5 py-3.5 text-[14px] text-white/90 transition hover:bg-white/[0.06] hover:text-gold"
+                              >
+                                {project.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </DropdownShell>
                     </div>
                   </div>
                 );
@@ -230,7 +274,7 @@ export function Header() {
                   alt={company.name}
                   width={40}
                   height={40}
-                  className="h-10 w-10 rounded-full object-cover"
+                  className="h-10 w-10 rounded-full object-contain"
                 />
                 <span className="font-display text-xl tracking-[0.22em] text-gold-soft">
                   ERKAM
@@ -254,12 +298,102 @@ export function Header() {
               </button>
             </div>
 
-            <nav className="flex flex-1 flex-col items-center justify-center gap-7 px-6">
+            <nav className="flex flex-1 flex-col items-center justify-center gap-5 overflow-y-auto px-6 py-6">
               {mainLinks.map((link, i) => {
                 const active =
                   link.href === "/"
                     ? pathname === "/"
                     : pathname.startsWith(link.href);
+
+                if ("dropdown" in link && link.dropdown === "services") {
+                  const expanded = mobileExpand === "services";
+                  return (
+                    <motion.div
+                      key={link.href}
+                      className="w-full max-w-sm text-center"
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.06 + i * 0.05, duration: 0.3 }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setMobileExpand(expanded ? null : "services")}
+                        className={`text-[22px] font-medium uppercase tracking-[0.14em] ${
+                          active || expanded ? "text-gold" : "text-white"
+                        }`}
+                      >
+                        {link.label}
+                      </button>
+                      {expanded && (
+                        <div className="mt-4 space-y-4 text-left">
+                          {services.map((service) => (
+                            <div key={service.id}>
+                              <Link
+                                href={`/hizmetler#${service.id}`}
+                                onClick={() => setOpen(false)}
+                                className="block text-sm font-medium text-gold-soft"
+                              >
+                                {service.shortTitle}
+                              </Link>
+                              <ul className="mt-2 space-y-2 border-l border-white/15 pl-3">
+                                {service.items.map((item) => (
+                                  <li key={item.slug}>
+                                    <Link
+                                      href={`/hizmetler/${item.slug}`}
+                                      onClick={() => setOpen(false)}
+                                      className="text-sm text-white/70 hover:text-gold"
+                                    >
+                                      {item.title}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </motion.div>
+                  );
+                }
+
+                if ("dropdown" in link && link.dropdown === "projects") {
+                  const expanded = mobileExpand === "projects";
+                  return (
+                    <motion.div
+                      key={link.href}
+                      className="w-full max-w-sm text-center"
+                      initial={{ opacity: 0, y: 14 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.06 + i * 0.05, duration: 0.3 }}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setMobileExpand(expanded ? null : "projects")}
+                        className={`text-[22px] font-medium uppercase tracking-[0.14em] ${
+                          active || expanded ? "text-gold" : "text-white"
+                        }`}
+                      >
+                        {link.label}
+                      </button>
+                      {expanded && (
+                        <ul className="mt-4 space-y-2 text-left">
+                          {projects.map((project) => (
+                            <li key={project.slug}>
+                              <Link
+                                href={`/projeler/${project.slug}`}
+                                onClick={() => setOpen(false)}
+                                className="block text-sm text-white/75 hover:text-gold"
+                              >
+                                {project.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </motion.div>
+                  );
+                }
+
                 return (
                   <motion.div
                     key={link.href}

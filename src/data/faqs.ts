@@ -93,7 +93,7 @@ export const faqs: FaqItem[] = [
     id: "referans",
     question: "Referans projeleriniz neler?",
     answer:
-      "Güncel tamamlanan projelerimiz arasında Manolya Apartman, Bahçelievler Apartmanı ve Güngören Apartmanı yer alır. Projeler sayfasından inceleyebilir, foto/video arşivi geldikçe güncellenen içerikleri takip edebilirsiniz.",
+      "Güncel tamamlanan projelerimiz arasında Manolya Apartmanı, Bahçelievler Apartmanı ve Güngören Apartmanı yer alır. Projeler sayfasından inceleyebilirsiniz.",
   },
   {
     id: "iletisim",

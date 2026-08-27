@@ -14,7 +14,7 @@ export function Footer() {
               alt={company.name}
               width={48}
               height={48}
-              className="h-12 w-12 rounded-full object-cover"
+              className="h-12 w-12 rounded-full object-contain"
             />
             <div>
               <p className="font-display text-2xl tracking-[0.25em] text-gold-soft">ERKAM</p>
@@ -63,7 +63,14 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10 px-5 py-5 text-center text-xs text-steel md:px-8">
-        © {new Date().getFullYear()} {company.legalName}. Tüm hakları saklıdır.
+        <p>
+          © {new Date().getFullYear()} {company.legalName}. Tüm hakları saklıdır.
+        </p>
+        <p className="mt-2">
+          <Link href="/cerez-politikasi" className="transition hover:text-gold">
+            Çerez Politikası
+          </Link>
+        </p>
       </div>
     </footer>
   );

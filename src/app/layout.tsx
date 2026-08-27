@@ -3,6 +3,8 @@ import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LogoSplash } from "@/components/LogoSplash";
+import { CookieBanner } from "@/components/CookieBanner";
+import { ConsentAnalytics } from "@/components/ConsentAnalytics";
 import { company } from "@/data/company";
 import "./globals.css";
 
@@ -26,10 +28,15 @@ export const metadata: Metadata = {
   applicationName: company.name,
   icons: {
     icon: [
-      { url: "/favicon.ico?v=2", sizes: "any" },
-      { url: "/icon.png?v=2", type: "image/png", sizes: "512x512" },
+      { url: "/erkam-tab-icon.png", type: "image/png", sizes: "64x64" },
+      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { url: "/favicon.ico", sizes: "any" },
     ],
-    apple: [{ url: "/apple-icon.png?v=2", type: "image/png", sizes: "180x180" }],
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
+  },
+  other: {
+    "msapplication-TileImage": "/erkam-tab-icon.png",
   },
 };
 
@@ -52,6 +59,8 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <CookieBanner />
+        <ConsentAnalytics />
       </body>
     </html>
   );

@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { projects } from "@/data/projects";
 
 const SLIDE_MS = 7000;
+const VIDEO_SLIDE_MS = 14000;
 
 export function ProjectsSlider() {
   const [index, setIndex] = useState(0);
@@ -14,6 +15,11 @@ export function ProjectsSlider() {
   const [progress, setProgress] = useState(0);
   const reduced = useReducedMotion();
   const touchX = useRef(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const project = projects[index];
+  const hasVideo = Boolean(project.video) && !reduced;
+  const slideMs = hasVideo ? VIDEO_SLIDE_MS : SLIDE_MS;
 
   const go = useCallback((next: number) => {
     setIndex((next + projects.length) % projects.length);
@@ -28,17 +34,26 @@ export function ProjectsSlider() {
     const tick = window.setInterval(() => {
       setProgress((p) => {
         if (p >= 100) return 100;
-        return p + 100 / (SLIDE_MS / 50);
+        return p + 100 / (slideMs / 50);
       });
     }, 50);
-    const slide = window.setInterval(goNext, SLIDE_MS);
+    const slide = window.setInterval(goNext, slideMs);
     return () => {
       window.clearInterval(tick);
       window.clearInterval(slide);
     };
-  }, [goNext, paused, reduced, index]);
+  }, [goNext, paused, reduced, index, slideMs]);
 
-  const project = projects[index];
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !hasVideo) return;
+    video.currentTime = 0;
+    const play = video.play();
+    if (play) play.catch(() => undefined);
+    return () => {
+      video.pause();
+    };
+  }, [project.slug, hasVideo]);
 
   return (
     <section
@@ -72,13 +87,28 @@ export function ProjectsSlider() {
             exit={{ opacity: 0, x: -28 }}
             transition={{ duration: reduced ? 0.2 : 0.65 }}
           >
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              className="object-cover"
-              sizes="100vw"
-            />
+            {hasVideo ? (
+              <video
+                ref={videoRef}
+                className="absolute inset-0 h-full w-full object-cover"
+                src={project.video}
+                poster={project.image}
+                muted
+                playsInline
+                loop
+                autoPlay
+                preload="metadata"
+                aria-label={`${project.title} drone videosu`}
+              />
+            ) : (
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                className="object-cover"
+                sizes="100vw"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/25 md:hidden" />
             <div className="absolute inset-0 hidden bg-gradient-to-r from-black/85 via-black/50 to-black/20 md:block" />
             <div className="absolute inset-0 hidden bg-gradient-to-t from-black/70 via-transparent to-black/30 md:block" />
