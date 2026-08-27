@@ -57,11 +57,13 @@ export default function ServicesPage() {
                 </p>
                 <ul className="mt-8 space-y-3">
                   {service.items.map((item) => (
-                    <li
-                      key={item.title}
-                      className="border-l border-gold/60 pl-4 text-sm uppercase tracking-[0.12em] text-foreground/90"
-                    >
-                      {item.title}
+                    <li key={item.slug}>
+                      <Link
+                        href={`/hizmetler/${item.slug}`}
+                        className="block border-l border-gold/60 pl-4 text-sm uppercase tracking-[0.12em] text-foreground/90 transition hover:text-gold"
+                      >
+                        {item.title}
+                      </Link>
                     </li>
                   ))}
                 </ul>

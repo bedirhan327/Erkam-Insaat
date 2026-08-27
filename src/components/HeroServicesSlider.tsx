@@ -109,7 +109,7 @@ export function HeroServicesSlider() {
               ))}
             </ul>
             <Link
-              href={`/hizmetler#${slide.id}`}
+              href={`/hizmetler/${slide.items[0]?.slug ?? slide.slug}`}
               className="mt-8 inline-flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-gold transition hover:text-gold-soft"
             >
               Detaylı İncele

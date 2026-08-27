@@ -113,10 +113,10 @@ export function Header() {
                                   <div className="min-w-[260px] overflow-hidden rounded-xl border border-white/15 bg-[#1a1a1a]/88 shadow-[0_24px_60px_rgba(0,0,0,0.55)] backdrop-blur-2xl">
                                     <ul>
                                       {service.items.map((item, j) => (
-                                        <li key={item.title}>
+                                        <li key={item.slug}>
                                           {j > 0 && <div className="mx-4 h-px bg-white/10" />}
                                           <Link
-                                            href={`/hizmetler#${service.id}`}
+                                            href={`/hizmetler/${item.slug}`}
                                             className="block px-5 py-3.5 text-[13px] text-white/85 transition hover:bg-white/[0.06] hover:text-gold"
                                           >
                                             {item.title}
