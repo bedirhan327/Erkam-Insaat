@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { company } from "@/data/company";
 import { services } from "@/data/services";
@@ -21,16 +21,43 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    lastY.current = window.scrollY;
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 16);
+
+      if (open) {
+        setHidden(false);
+        lastY.current = y;
+        return;
+      }
+
+      const delta = y - lastY.current;
+
+      if (y < 40) {
+        setHidden(false);
+      } else if (delta > 8) {
+        setHidden(true);
+      } else if (delta < -8) {
+        setHidden(false);
+      }
+
+      lastY.current = y;
+    };
+
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     setOpen(false);
+    setHidden(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -45,25 +72,28 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          hidden && !open ? "-translate-y-full" : "translate-y-0"
+        } ${
           scrolled && !open
-            ? "border-b border-white/10 bg-black/80 backdrop-blur-md"
+            ? "border-b border-white/10 bg-black/90 backdrop-blur-md"
             : open
               ? "bg-transparent"
-              : "bg-gradient-to-b from-black/55 to-transparent"
+              : "bg-gradient-to-b from-black/70 to-transparent"
         }`}
+        style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-8">
           <Link href="/" className={`group flex items-center gap-3 ${open ? "invisible" : ""}`}>
             <Image
               src={company.logo}
               alt={company.name}
               width={44}
               height={44}
-              className="h-11 w-11 rounded-full object-cover ring-1 ring-gold/40"
+              className="h-10 w-10 rounded-full object-cover ring-1 ring-gold/40 md:h-11 md:w-11"
             />
             <div className="leading-none">
-              <span className="block font-display text-xl tracking-[0.22em] text-gold-soft transition group-hover:text-gold">
+              <span className="block font-display text-lg tracking-[0.22em] text-gold-soft transition group-hover:text-gold md:text-xl">
                 ERKAM
               </span>
               <span className="mt-1 hidden text-[10px] uppercase tracking-[0.18em] text-steel sm:block">
@@ -151,7 +181,6 @@ export function Header() {
             })}
           </nav>
 
-          {/* Short–long–short menu icon */}
           <button
             type="button"
             className={`relative z-[70] flex h-11 w-11 flex-col items-center justify-center gap-[5px] lg:hidden ${
@@ -172,12 +201,13 @@ export function Header() {
         {open && (
           <motion.div
             className="fixed inset-0 z-[60] flex flex-col bg-[#111111] lg:hidden"
+            style={{ paddingTop: "env(safe-area-inset-top)" }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.28 }}
           >
-            <div className="flex h-20 items-center justify-between px-5">
+            <div className="flex h-16 items-center justify-between px-5">
               <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
                 <Image
                   src={company.logo}
@@ -235,7 +265,10 @@ export function Header() {
               })}
             </nav>
 
-            <div className="px-6 pb-10">
+            <div
+              className="px-6"
+              style={{ paddingBottom: "max(2.5rem, env(safe-area-inset-bottom))" }}
+            >
               <div className="mx-auto mb-6 h-px max-w-xs bg-white/15" />
               <div className="flex flex-col items-center gap-2 text-center text-sm text-white/55">
                 <a href={company.phoneHref} className="hover:text-gold">
