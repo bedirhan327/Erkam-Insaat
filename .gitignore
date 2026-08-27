@@ -40,5 +40,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# raw / oversized project media (optimized copies live in /public/projeler)
-/public/Projeler/
+# Raw DJI dumps (optimized web media is in /public/media/projeler)
+public/Projeler/**/DJI_*.JPG
+public/Projeler/**/DJI_*.MP4
+public/Projeler/**/DJI_*.jpg
+public/Projeler/**/DJI_*.mp4
+public/projeler/**/DJI_*.JPG
+public/projeler/**/DJI_*.MP4
+public/projeler/**/DJI_*.jpg
+public/projeler/**/DJI_*.mp4
