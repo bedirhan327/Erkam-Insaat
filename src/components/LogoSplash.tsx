@@ -5,10 +5,10 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { company } from "@/data/company";
 
 /** Çapraz izlerden sonra: yatay çizgi + logo aynı anda */
-const REVEAL_DESKTOP = 1.35;
-const REVEAL_MOBILE = 1.0;
-const DURATION_DESKTOP = 5600;
-const DURATION_MOBILE = 3800;
+const REVEAL_DESKTOP = 2.0;
+const REVEAL_MOBILE = 1.5;
+const DURATION_DESKTOP = 8200;
+const DURATION_MOBILE = 5600;
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -106,7 +106,7 @@ export function LogoSplash() {
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
-            transition: { duration: reduced ? 0.2 : 0.45, ease: "easeInOut" },
+            transition: { duration: reduced ? 0.2 : 0.65, ease: "easeInOut" },
           }}
           aria-hidden
         >
@@ -154,8 +154,8 @@ export function LogoSplash() {
                     initial={{ pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: [0, 1, 1], opacity: [0, 1, 0] }}
                     transition={{
-                      duration: lite ? 1.05 : 1.35,
-                      delay: 0.04 + i * 0.08,
+                      duration: lite ? 1.55 : 2.0,
+                      delay: 0.06 + i * 0.12,
                       times: [0, 0.55, 1],
                       ease: "easeInOut",
                     }}
@@ -176,7 +176,7 @@ export function LogoSplash() {
                 initial={{ opacity: 0, scaleX: 0.08 }}
                 animate={{ opacity: [0, 1, 0.55, 0.2], scaleX: [0.08, 1, 1, 1] }}
                 transition={{
-                  duration: lite ? 1.15 : 1.5,
+                  duration: lite ? 1.7 : 2.2,
                   delay: reveal,
                   times: [0, 0.3, 0.6, 1],
                   ease: [0.22, 1, 0.36, 1],
@@ -192,7 +192,7 @@ export function LogoSplash() {
                 }}
                 initial={{ opacity: 0, scale: 0.3 }}
                 animate={{ opacity: [0, 0.85, 0], scale: [0.3, 2.2, 2.8] }}
-                transition={{ duration: 0.9, delay: reveal, ease: "easeOut" }}
+                transition={{ duration: 1.35, delay: reveal, ease: "easeOut" }}
               />
 
               {/* Desktop-only: kıvılcım + parçacık */}
@@ -211,7 +211,7 @@ export function LogoSplash() {
                           scale: [0.5, 1, 0.3],
                         }}
                         transition={{
-                          duration: 0.95,
+                          duration: 1.4,
                           delay: reveal + s.delay,
                           ease: [0.16, 1, 0.3, 1],
                         }}
@@ -233,8 +233,8 @@ export function LogoSplash() {
                         initial={{ opacity: 0, scale: 0.5 }}
                         animate={{ opacity: [0, 0.65, 0.35], scale: [0.5, 1, 0.9] }}
                         transition={{
-                          duration: 2,
-                          delay: reveal + 0.12 + p.delay,
+                          duration: 2.9,
+                          delay: reveal + 0.18 + p.delay,
                           ease: "easeOut",
                         }}
                       />
@@ -251,7 +251,7 @@ export function LogoSplash() {
                     initial={{ opacity: 0, scale: 0.86 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{
-                      duration: lite ? 0.7 : 0.9,
+                      duration: lite ? 1.05 : 1.35,
                       delay: reveal,
                       ease: [0.16, 1, 0.3, 1],
                     }}
@@ -273,8 +273,8 @@ export function LogoSplash() {
                             scale: [0.95, 1.45 + i * 0.18],
                           }}
                           transition={{
-                            duration: 1.35,
-                            delay: reveal + 0.08 + i * 0.15,
+                            duration: 2.0,
+                            delay: reveal + 0.12 + i * 0.22,
                             ease: "easeOut",
                           }}
                         />
@@ -301,15 +301,15 @@ export function LogoSplash() {
                         className="pointer-events-none absolute inset-0 overflow-hidden rounded-full"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: [0, 1, 0] }}
-                        transition={{ duration: 0.85, delay: reveal + 0.4 }}
+                        transition={{ duration: 1.25, delay: reveal + 0.6 }}
                       >
                         <motion.div
                           className="absolute -inset-y-4 w-[38%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/35 to-transparent"
                           initial={{ x: "-130%" }}
                           animate={{ x: "290%" }}
                           transition={{
-                            duration: 0.85,
-                            delay: reveal + 0.4,
+                            duration: 1.25,
+                            delay: reveal + 0.6,
                             ease: "easeInOut",
                           }}
                         />
@@ -329,7 +329,7 @@ export function LogoSplash() {
                       }}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 0.35 }}
-                      transition={{ duration: 0.6, delay: reveal + 0.12 }}
+                      transition={{ duration: 0.9, delay: reveal + 0.18 }}
                     >
                       <img
                         src={company.logo}
@@ -346,8 +346,8 @@ export function LogoSplash() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
-                      duration: 0.55,
-                      delay: reveal + 0.2,
+                      duration: 0.85,
+                      delay: reveal + 0.3,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                   >

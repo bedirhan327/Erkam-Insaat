@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { company } from "@/data/company";
+import { PhoneLinks } from "@/components/PhoneLinks";
+import { WhatsAppLinks } from "@/components/WhatsAppLinks";
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
 
@@ -421,9 +423,12 @@ export function Header() {
             >
               <div className="mx-auto mb-6 h-px max-w-xs bg-white/15" />
               <div className="flex flex-col items-center gap-2 text-center text-sm text-white/55">
-                <a href={company.phoneHref} className="hover:text-gold">
-                  {company.phone}
-                </a>
+                <PhoneLinks linkClassName="hover:text-gold" />
+                <WhatsAppLinks
+                  className="space-y-1"
+                  linkClassName="inline-flex items-center justify-center gap-1.5 text-[#25D366] hover:text-[#3de07a]"
+                  showLabel={false}
+                />
                 <a href={company.emailHref} className="hover:text-gold">
                   {company.email}
                 </a>

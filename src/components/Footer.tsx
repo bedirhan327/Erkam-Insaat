@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PhoneLinks } from "@/components/PhoneLinks";
+import { WhatsAppLinks } from "@/components/WhatsAppLinks";
 import { company, navLinks } from "@/data/company";
 
 export function Footer() {
@@ -48,16 +50,23 @@ export function Footer() {
           <p className="text-xs uppercase tracking-[0.22em] text-gold">İletişim</p>
           <ul className="mt-4 space-y-3 text-sm text-foreground/80">
             <li>
-              <a href={company.phoneHref} className="transition hover:text-gold">
-                {company.phone}
-              </a>
+              <PhoneLinks linkClassName="transition hover:text-gold" />
+            </li>
+            <li>
+              <WhatsAppLinks
+                className="space-y-2"
+                linkClassName="inline-flex items-center gap-2 transition hover:text-[#3de07a]"
+              />
             </li>
             <li>
               <a href={company.emailHref} className="transition hover:text-gold">
                 {company.email}
               </a>
             </li>
-            <li className="text-muted">{company.owner}</li>
+            <li className="text-muted">
+              {company.owner}
+              <span className="block text-xs text-steel">{company.ownerTitle}</span>
+            </li>
           </ul>
         </div>
       </div>

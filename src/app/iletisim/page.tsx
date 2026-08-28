@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
-import { company } from "@/data/company";
+import { company, whatsappHref } from "@/data/company";
 
 export const metadata: Metadata = {
   title: "Bize Ulaşın",
@@ -11,9 +11,13 @@ export const metadata: Metadata = {
 const channels = [
   {
     label: "Telefon",
-    value: company.phone,
-    href: company.phoneHref,
+    phones: company.phones,
     hint: "Hafta içi hızlı dönüş",
+  },
+  {
+    label: "WhatsApp",
+    whatsapps: company.phones,
+    hint: "Anında mesaj gönderin",
   },
   {
     label: "E-posta",
@@ -23,7 +27,7 @@ const channels = [
   },
   {
     label: "Yetkili",
-    value: company.owner,
+    value: `${company.owner} — ${company.ownerTitle}`,
     href: company.phoneHref,
     hint: "Doğrudan iletişim",
   },
@@ -57,20 +61,64 @@ export default function ContactPage() {
 
       {/* Contact cards */}
       <section className="relative z-10 -mt-10 px-5 md:px-8">
-        <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-3">
-          {channels.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="group border border-white/10 bg-[#121212]/95 p-6 backdrop-blur-md transition hover:border-gold/40 hover:bg-[#161616]"
-            >
-              <p className="text-[11px] uppercase tracking-[0.22em] text-gold">{item.label}</p>
-              <p className="mt-3 break-all font-display text-xl text-foreground transition group-hover:text-gold-soft md:text-2xl">
-                {item.value}
-              </p>
-              <p className="mt-3 text-xs text-muted">{item.hint}</p>
-            </a>
-          ))}
+        <div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {channels.map((item) =>
+            "phones" in item ? (
+              <div
+                key={item.label}
+                className="border border-white/10 bg-[#121212]/95 p-6 backdrop-blur-md"
+              >
+                <p className="text-[11px] uppercase tracking-[0.22em] text-gold">{item.label}</p>
+                <div className="mt-3 space-y-2">
+                  {item.phones.map((phone) => (
+                    <a
+                      key={phone.href}
+                      href={phone.href}
+                      className="block font-display text-xl text-foreground transition hover:text-gold-soft md:text-2xl"
+                    >
+                      {phone.display}
+                    </a>
+                  ))}
+                </div>
+                <p className="mt-3 text-xs text-muted">{item.hint}</p>
+              </div>
+            ) : "whatsapps" in item ? (
+              <div
+                key={item.label}
+                className="border border-[#25D366]/25 bg-[#121212]/95 p-6 backdrop-blur-md"
+              >
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#25D366]">
+                  {item.label}
+                </p>
+                <div className="mt-3 space-y-2">
+                  {item.whatsapps.map((phone) => (
+                    <a
+                      key={phone.whatsapp}
+                      href={whatsappHref(phone.whatsapp)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block font-display text-xl text-[#25D366] transition hover:text-[#3de07a] md:text-2xl"
+                    >
+                      {phone.display}
+                    </a>
+                  ))}
+                </div>
+                <p className="mt-3 text-xs text-muted">{item.hint}</p>
+              </div>
+            ) : (
+              <a
+                key={item.label}
+                href={item.href}
+                className="group border border-white/10 bg-[#121212]/95 p-6 backdrop-blur-md transition hover:border-gold/40 hover:bg-[#161616]"
+              >
+                <p className="text-[11px] uppercase tracking-[0.22em] text-gold">{item.label}</p>
+                <p className="mt-3 break-all font-display text-xl text-foreground transition group-hover:text-gold-soft md:text-2xl">
+                  {item.value}
+                </p>
+                <p className="mt-3 text-xs text-muted">{item.hint}</p>
+              </a>
+            ),
+          )}
         </div>
       </section>
 
@@ -119,15 +167,35 @@ export default function ContactPage() {
           <div>
             <p className="text-[11px] uppercase tracking-[0.28em] text-gold">Hızlı İletişim</p>
             <h2 className="font-display mt-3 text-3xl text-white md:text-4xl">
-              Hemen arayın, süreci birlikte başlatalım
+              Hemen arayın veya WhatsApp&apos;tan yazın
             </h2>
           </div>
-          <a
-            href={company.phoneHref}
-            className="inline-flex border border-gold bg-gold px-8 py-3.5 text-sm uppercase tracking-[0.18em] text-black transition hover:bg-gold-soft"
-          >
-            {company.phone}
-          </a>
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              {company.phones.map((phone) => (
+                <a
+                  key={phone.href}
+                  href={phone.href}
+                  className="inline-flex border border-gold bg-gold px-8 py-3.5 text-sm uppercase tracking-[0.18em] text-black transition hover:bg-gold-soft"
+                >
+                  {phone.display}
+                </a>
+              ))}
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              {company.phones.map((phone) => (
+                <a
+                  key={phone.whatsapp}
+                  href={whatsappHref(phone.whatsapp)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 border border-[#25D366] bg-[#25D366] px-8 py-3.5 text-sm uppercase tracking-[0.18em] text-white transition hover:bg-[#20bd5a]"
+                >
+                  WhatsApp · {phone.display}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </div>

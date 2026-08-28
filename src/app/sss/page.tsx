@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { PhoneLinks } from "@/components/PhoneLinks";
+import { WhatsAppLinks } from "@/components/WhatsAppLinks";
 import { company } from "@/data/company";
 
 export const metadata: Metadata = {
@@ -46,9 +48,11 @@ export default function FaqPage() {
               Size özel sorularınız için doğrudan ulaşın. Kısa bir görüşmeyle süreci netleştirelim.
             </p>
             <div className="mt-8 space-y-3 text-sm">
-              <a href={company.phoneHref} className="block text-gold-soft hover:text-gold">
-                {company.phone}
-              </a>
+              <PhoneLinks linkClassName="text-gold-soft hover:text-gold" />
+              <WhatsAppLinks
+                className="space-y-2"
+                linkClassName="inline-flex items-center gap-2 text-[#25D366] hover:text-[#3de07a]"
+              />
               <a href={company.emailHref} className="block text-foreground/80 hover:text-gold">
                 {company.email}
               </a>

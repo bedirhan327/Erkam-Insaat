@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PhoneLinks } from "@/components/PhoneLinks";
 import { company } from "@/data/company";
 
 export const metadata: Metadata = {
@@ -63,9 +64,10 @@ export default function CerezPolitikasiPage() {
               {company.email}
             </a>{" "}
             veya{" "}
-            <a href={company.phoneHref} className="text-gold-soft underline underline-offset-2">
-              {company.phone}
-            </a>{" "}
+            <PhoneLinks
+              inline
+              linkClassName="text-gold-soft underline underline-offset-2"
+            />{" "}
             üzerinden bize ulaşabilirsiniz.
           </p>
         </section>

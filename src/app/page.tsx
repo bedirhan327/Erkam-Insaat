@@ -1,5 +1,6 @@
 import { HeroServicesSlider } from "@/components/HeroServicesSlider";
 import { ProjectsSlider } from "@/components/ProjectsSlider";
+import { PromoShowreel } from "@/components/PromoShowreel";
 import { ContactCta } from "@/components/ContactCta";
 
 export default function HomePage() {
@@ -7,6 +8,7 @@ export default function HomePage() {
     <>
       <HeroServicesSlider />
       <ProjectsSlider />
+      <PromoShowreel variant="home" />
       <ContactCta />
     </>
   );

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionHeading } from "@/components/SectionHeading";
+import { PromoShowreel } from "@/components/PromoShowreel";
+import { PhoneLinks } from "@/components/PhoneLinks";
 import { company } from "@/data/company";
 
 export const metadata: Metadata = {
@@ -78,6 +80,9 @@ export default function AboutPage() {
             </div>
             <div className="absolute -left-3 top-8 hidden border border-gold/40 bg-black/70 px-5 py-4 backdrop-blur-md lg:block">
               <p className="font-display text-xl text-gold-soft">{company.owner}</p>
+              <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted">
+                {company.ownerTitle}
+              </p>
             </div>
           </div>
 
@@ -110,22 +115,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Wide image band */}
-      <section className="relative h-[42vh] min-h-[280px] overflow-hidden">
-        <Image
-          src={company.aboutImages.site}
-          alt="Modern yapı"
-          fill
-          className="object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-black/55" />
-        <div className="absolute inset-0 flex items-center justify-center px-5 text-center">
-          <p className="font-display max-w-3xl text-3xl text-white md:text-5xl">
-            Teknik güç ile estetiği birleştirerek geleceğe değer katan yapılar inşa ediyoruz.
-          </p>
-        </div>
-      </section>
+      <PromoShowreel variant="about" />
 
       {/* Values with images */}
       <section className="bg-surface px-5 py-20 md:px-8 md:py-28">
@@ -176,14 +166,13 @@ export default function AboutPage() {
           </div>
           <div className="flex flex-col justify-center bg-[#0c0c0c] p-8 md:p-12">
             <p className="font-display text-4xl text-gold-soft md:text-5xl">{company.owner}</p>
+            <p className="mt-2 text-sm uppercase tracking-[0.2em] text-muted">{company.ownerTitle}</p>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-muted">
               Proje, ruhsat ve taahhüt süreçlerinde güvenilir bir iş ortağı arıyorsanız bizimle
               iletişime geçin.
             </p>
             <div className="mt-8 space-y-2 text-sm">
-              <a href={company.phoneHref} className="block text-foreground hover:text-gold">
-                {company.phone}
-              </a>
+              <PhoneLinks linkClassName="text-foreground hover:text-gold" />
               <a href={company.emailHref} className="block text-foreground/80 hover:text-gold">
                 {company.email}
               </a>

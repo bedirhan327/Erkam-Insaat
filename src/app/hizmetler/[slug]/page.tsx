@@ -92,12 +92,17 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               >
                 Teklif Alın
               </Link>
-              <a
-                href={company.phoneHref}
-                className="inline-flex border border-white/20 px-6 py-3 text-xs uppercase tracking-[0.18em] text-foreground transition hover:border-gold hover:text-gold"
-              >
-                {company.phone}
-              </a>
+              <div className="flex flex-wrap gap-3">
+                {company.phones.map((phone) => (
+                  <a
+                    key={phone.href}
+                    href={phone.href}
+                    className="inline-flex border border-white/20 px-6 py-3 text-xs uppercase tracking-[0.18em] text-foreground transition hover:border-gold hover:text-gold"
+                  >
+                    {phone.display}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -123,6 +128,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <div className="mt-8 border-t border-white/10 pt-6">
               <p className="text-[11px] uppercase tracking-[0.22em] text-steel">İletişim</p>
               <p className="mt-3 font-display text-2xl text-gold-soft">{company.owner}</p>
+              <p className="mt-1 text-xs uppercase tracking-[0.18em] text-muted">
+                {company.ownerTitle}
+              </p>
               <a href={company.emailHref} className="mt-2 block text-sm text-muted hover:text-gold">
                 {company.email}
               </a>

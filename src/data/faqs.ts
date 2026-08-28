@@ -99,6 +99,6 @@ export const faqs: FaqItem[] = [
     id: "iletisim",
     question: "Size nasıl ulaşabilirim?",
     answer:
-      "0532 614 4633 numaralı telefondan, murathanozyurt3461@gmail.com adresinden veya sitedeki iletişim formundan bize ulaşabilirsiniz. Yetkili: Özkan Özyurt.",
+      "0532 614 4633 veya 0552 809 34 61 numaralı telefonlardan, WhatsApp üzerinden, murathanozyurt3461@gmail.com adresinden veya sitedeki iletişim formundan bize ulaşabilirsiniz. Yetkili: Özkan Özyurt (İnşaat mühendisi).",
   },
 ];

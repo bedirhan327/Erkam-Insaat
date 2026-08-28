@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { LogoSplash } from "@/components/LogoSplash";
 import { CookieBanner } from "@/components/CookieBanner";
 import { ConsentAnalytics } from "@/components/ConsentAnalytics";
+import { WhatsAppQuickActions } from "@/components/WhatsAppQuickActions";
 import { company } from "@/data/company";
 import "./globals.css";
 
@@ -61,6 +62,7 @@ export default function RootLayout({
         <Footer />
         <CookieBanner />
         <ConsentAnalytics />
+        <WhatsAppQuickActions />
       </body>
     </html>
   );
