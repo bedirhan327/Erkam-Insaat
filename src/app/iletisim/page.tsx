@@ -8,7 +8,11 @@ export const metadata: Metadata = {
   description: "Erkam İnşaat iletişim bilgileri ve mesaj formu.",
 };
 
-const channels = [
+const channels: Array<
+  | { label: string; phones: typeof company.phones; hint: string }
+  | { label: string; whatsapps: typeof company.phones; hint: string }
+  | { label: string; value: string; href: string; hint: string }
+> = [
   {
     label: "Telefon",
     phones: company.phones,
