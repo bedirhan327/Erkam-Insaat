@@ -49,6 +49,7 @@ export const navLinks = [
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/hizmetler", label: "Hizmetlerimiz" },
   { href: "/projeler", label: "Projeler" },
+  { href: "/ruhsatlar", label: "İnşaat Ruhsatlarımız" },
   { href: "/sss", label: "SSS" },
   { href: "/iletisim", label: "Bize Ulaşın" },
 ] as const;

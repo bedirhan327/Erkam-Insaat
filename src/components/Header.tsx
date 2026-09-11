@@ -16,6 +16,7 @@ const mainLinks = [
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/hizmetler", label: "Hizmetlerimiz", dropdown: "services" as const },
   { href: "/projeler", label: "Projeler", dropdown: "projects" as const },
+  { href: "/ruhsatlar", label: "İnşaat Ruhsatlarımız" },
   { href: "/sss", label: "SSS" },
   { href: "/iletisim", label: "Bize Ulaşın" },
 ] as const;
